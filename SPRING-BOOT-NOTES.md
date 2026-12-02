@@ -132,18 +132,18 @@ Các chủ đề nâng cao sẽ được học sau khi đã nắm nền tảng c
 - Thường tên package khớp với cấu trúc thư mục. Ví dụ:
 
   ```java
-  package com.my_pharmacy.pharmacy_app;
+  package com.omniorder.omniorder_app;
   ```
 
   thường tương ứng với thư mục:
 
   ```text
-  com/my_pharmacy/pharmacy_app/
+  com/omniorder/omniorder_app/
   ```
 
 - Có thể tạo package con để phân loại chức năng, chẳng hạn:
-  `com.my_pharmacy.pharmacy_app.controller` và
-  `com.my_pharmacy.pharmacy_app.service`.
+  `com.omniorder.omniorder_app.controller` và
+  `com.omniorder.omniorder_app.service`.
 
 ## 2. `@SpringBootApplication`
 
@@ -158,14 +158,14 @@ Các thành phần Spring thường được tìm thấy gồm lớp có `@Compo
 ## 3. Phạm vi component scan
 
 - Mặc định, Spring quét package chứa lớp có `@SpringBootApplication` và các package con.
-- Trong dự án này, lớp khởi động thuộc package `com.my_pharmacy.pharmacy_app`. Vì vậy, nên đặt các thành phần ứng dụng trong package đó hoặc package con của nó.
+- Trong dự án này, lớp khởi động thuộc package `com.omniorder.omniorder_app`. Vì vậy, nên đặt các thành phần ứng dụng trong package đó hoặc package con của nó.
 - `@ComponentScan` tìm các thành phần Spring trong phạm vi package; nó **không** có nghĩa là Spring quét mọi thư viện Maven.
 
 Ví dụ cấu trúc:
 
 ```text
-com/my_pharmacy/pharmacy_app/
-├── PharmacyAppApplication.java
+com/omniorder/omniorder_app/
+├── OmniOrderAppApplication.java
 ├── controller/
 ├── service/
 └── repository/
@@ -173,10 +173,10 @@ com/my_pharmacy/pharmacy_app/
 
 ## 4. Lớp khởi động
 
-Lớp khởi động của dự án là `PharmacyAppApplication`. Phương thức `main` gọi:
+Lớp khởi động của dự án là `OmniOrderAppApplication`. Phương thức `main` gọi:
 
 ```java
-SpringApplication.run(PharmacyAppApplication.class, args);
+SpringApplication.run(OmniOrderAppApplication.class, args);
 ```
 
 Lệnh này khởi động ứng dụng Spring Boot.
@@ -254,7 +254,7 @@ Một class có thể tạo nhiều object khác nhau. Mỗi object có dữ li�
 
 ### Liên hệ với project
 
-`PharmacyAppApplication` cũng là một class Java. Trong class này, `main` là method Java được dùng làm điểm bắt đầu chương trình. `SpringApplication.run(...)` khởi động ứng dụng Spring Boot. Ở bài này, ta chưa cần tạo object bằng Spring; trước hết chỉ cần hiểu class và object Java thông thường.
+`OmniOrderAppApplication` cũng là một class Java. Trong class này, `main` là method Java được dùng làm điểm bắt đầu chương trình. `SpringApplication.run(...)` khởi động ứng dụng Spring Boot. Ở bài này, ta chưa cần tạo object bằng Spring; trước hết chỉ cần hiểu class và object Java thông thường.
 
 ### Bài tập
 
@@ -888,8 +888,8 @@ Khi ứng dụng phát triển, số lượng class tăng lên. Để tổ chứ
 **Package** là namespace giúp tổ chức class và tránh trùng tên:
 
 ```java
-// File: src/main/java/com/pharmacy/model/Medicine.java
-package com.pharmacy.model;
+// File: src/main/java/com/OmniOrder/model/Medicine.java
+package com.OmniOrder.model;
 
 public class Medicine {
     private final String name;
@@ -902,30 +902,30 @@ public class Medicine {
 }
 ```
 
-Dòng `package com.pharmacy.model;` khai báo class này thuộc package `com.pharmacy.model`. Cấu trúc thư mục phải khớp:
+Dòng `package com.OmniOrder.model;` khai báo class này thuộc package `com.OmniOrder.model`. Cấu trúc thư mục phải khớp:
 
 ```
 src/
 └── main/
     └── java/
         └── com/
-            └── pharmacy/
+            └── OmniOrder/
                 └── model/
                     └── Medicine.java
 ```
 
 ### Quy tắc đặt tên package
 
-- **Viết thường**: ví dụ `com.pharmacy.model`, không phải `Com.Pharmacy.Model`
-- **Dùng tên miền ngược**: nếu domain là `pharmacy.com`, package gốc là `com.pharmacy`
-- **Dùng dấu chấm để phân cấp**: `com.pharmacy.model`, `com.pharmacy.service`, `com.pharmacy.repository`
+- **Viết thường**: ví dụ `com.OmniOrder.model`, không phải `Com.OmniOrder.Model`
+- **Dùng tên miền ngược**: nếu domain là `OmniOrder.com`, package gốc là `com.OmniOrder`
+- **Dùng dấu chấm để phân cấp**: `com.OmniOrder.model`, `com.OmniOrder.service`, `com.OmniOrder.repository`
 
-### Phân chia package trong dự án Pharmacy
+### Phân chia package trong dự án OmniOrder
 
 Một cấu trúc điển hình:
 
 ```
-src/main/java/com/pharmacy/
+src/main/java/com/OmniOrder/
 ├── model/           # Class đại diện entity (Medicine, Customer, Order)
 ├── repository/      # Lớp truy cập database
 ├── service/         # Lớp xử lý logic nghiệp vụ
@@ -936,20 +936,20 @@ src/main/java/com/pharmacy/
 
 Ví dụ:
 
-- `com.pharmacy.model.Medicine` — đại diện thuốc
-- `com.pharmacy.repository.MedicineRepository` — truy vấn thuốc từ database
-- `com.pharmacy.service.MedicineService` — logic kinh doanh liên quan thuốc
-- `com.pharmacy.controller.MedicineController` — endpoint HTTP quản lý thuốc
+- `com.OmniOrder.model.Medicine` — đại diện thuốc
+- `com.OmniOrder.repository.MedicineRepository` — truy vấn thuốc từ database
+- `com.OmniOrder.service.MedicineService` — logic kinh doanh liên quan thuốc
+- `com.OmniOrder.controller.MedicineController` — endpoint HTTP quản lý thuốc
 
 ### Import class từ package khác
 
 Nếu muốn dùng `Medicine` từ package khác:
 
 ```java
-// File: src/main/java/com/pharmacy/service/MedicineService.java
-package com.pharmacy.service;
+// File: src/main/java/com/OmniOrder/service/MedicineService.java
+package com.OmniOrder.service;
 
-import com.pharmacy.model.Medicine;
+import com.OmniOrder.model.Medicine;
 
 public class MedicineService {
     public void displayMedicine(Medicine medicine) {
@@ -958,12 +958,12 @@ public class MedicineService {
 }
 ```
 
-Dòng `import com.pharmacy.model.Medicine;` khai báo sử dụng class `Medicine`.
+Dòng `import com.OmniOrder.model.Medicine;` khai báo sử dụng class `Medicine`.
 
 Nếu import nhiều class từ cùng package:
 
 ```java
-import com.pharmacy.model.*;  // Import tất cả class trong package model
+import com.OmniOrder.model.*;  // Import tất cả class trong package model
 ```
 
 **Lưu ý:** `import` không giúp code chạy nhanh hơn; chỉ là cách viết gọn tên class.
@@ -986,8 +986,8 @@ Khi class ở package khác muốn dùng `Medicine`, nó phải `public`, và co
 **Package-private** là khi không viết access modifier. Nó chỉ cho phép truy cập từ **cùng package**:
 
 ```java
-// File: src/main/java/com/pharmacy/model/Medicine.java
-package com.pharmacy.model;
+// File: src/main/java/com/OmniOrder/model/Medicine.java
+package com.OmniOrder.model;
 
 public class Medicine {
     private String name;
@@ -1003,8 +1003,8 @@ public class Medicine {
 **Cùng package — OK:**
 
 ```java
-// File: src/main/java/com/pharmacy/model/MedicineUtil.java
-package com.pharmacy.model;  // Cùng package
+// File: src/main/java/com/OmniOrder/model/MedicineUtil.java
+package com.OmniOrder.model;  // Cùng package
 
 public class MedicineUtil {
     public static void printQuantity(Medicine medicine) {
@@ -1016,15 +1016,15 @@ public class MedicineUtil {
 **Package khác — Lỗi:**
 
 ```java
-// File: src/main/java/com/pharmacy/service/MedicineService.java
-package com.pharmacy.service;  // Package khác
+// File: src/main/java/com/OmniOrder/service/MedicineService.java
+package com.OmniOrder.service;  // Package khác
 
-import com.pharmacy.model.Medicine;
+import com.OmniOrder.model.Medicine;
 
 public class MedicineService {
     public void checkStock(Medicine medicine) {
         // System.out.println(medicine.quantity);  // ✗ Lỗi biên dịch!
-        // quantity là package-private, chỉ dùng được trong com.pharmacy.model
+        // quantity là package-private, chỉ dùng được trong com.OmniOrder.model
     }
 }
 ```
@@ -1034,16 +1034,16 @@ public class MedicineService {
 ```java
 public class Medicine {
     private String name;        // Chỉ Medicine class dùng
-    int quantity;               // Chỉ com.pharmacy.model package dùng
-    protected String category;  // com.pharmacy.* package + subclass khác package dùng
+    int quantity;               // Chỉ com.OmniOrder.model package dùng
+    protected String category;  // com.OmniOrder.* package + subclass khác package dùng
     public String description;  // Ai cũng dùng
 }
 ```
 
 ### Bài tập
 
-1. Tên package `com.pharmacy.model` tuân theo quy tắc nào?
-2. Nếu muốn tạo class `Order` trong package `com.pharmacy.model`, tạo file tại đường dẫn nào?
+1. Tên package `com.OmniOrder.model` tuân theo quy tắc nào?
+2. Nếu muốn tạo class `Order` trong package `com.OmniOrder.model`, tạo file tại đường dẫn nào?
 3. Khi `MedicineService` dùng `Medicine` từ package khác, cần viết câu lệnh gì?
 4. `protected` field có thể được truy cập từ class khác cùng package không?
 
@@ -1059,7 +1059,7 @@ public class Medicine {
 ### Cấu trúc Maven project
 
 ```
-pharmacy-app/
+omniorder-app/
 ├── pom.xml                 # Tệp cấu hình Maven
 ├── src/
 │   ├── main/
@@ -1070,7 +1070,7 @@ pharmacy-app/
 │       └── resources/      # File cấu hình test
 └── target/                 # Thư mục build (tự động sinh)
     ├── classes/            # Class đã biên dịch
-    └── pharmacy-app.jar    # File đóng gói
+    └── omniorder-app.jar    # File đóng gói
 ```
 
 ### File `pom.xml`
@@ -1081,11 +1081,11 @@ pharmacy-app/
 <project>
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.pharmacy</groupId>
-    <artifactId>pharmacy-app</artifactId>
+    <groupId>com.OmniOrder</groupId>
+    <artifactId>omniorder-app</artifactId>
     <version>1.0.0</version>
 
-    <name>Pharmacy Management App</name>
+    <name>OmniOrder Management App</name>
     <description>API quản lý nhà thuốc</description>
 
     <properties>
@@ -1115,7 +1115,7 @@ pharmacy-app/
 
 **Phần tử chính:**
 
-- `<groupId>`: tên tổ chức/nhóm (thường dùng domain ngược như `com.pharmacy`)
+- `<groupId>`: tên tổ chức/nhóm (thường dùng domain ngược như `com.OmniOrder`)
 - `<artifactId>`: tên project
 - `<version>`: phiên bản project
 - `<properties>`: các biến toàn cục (version Java, encoding, v.v.)
@@ -1218,7 +1218,7 @@ Nếu A phụ thuộc B, B phụ thuộc A, Maven sẽ báo lỗi. **Tránh ph�
 
 ### Bài tập
 
-1. `<groupId>com.pharmacy</groupId>` và `<artifactId>pharmacy-app</artifactId>` có ý nghĩa gì?
+1. `<groupId>com.OmniOrder</groupId>` và `<artifactId>omniorder-app</artifactId>` có ý nghĩa gì?
 2. Khi chạy `mvn clean test`, những thư mục nào sẽ bị ảnh hưởng?
 3. Viết dependency cho thư viện JUnit 4.13.2 với scope `test`.
 4. Tại sao nên dùng Maven wrapper thay vì cài Maven trực tiếp?
@@ -1251,7 +1251,7 @@ Request có cấu trúc:
 
 ```
 GET /medicines HTTP/1.1
-Host: api.pharmacy.com
+Host: api.OmniOrder.com
 Content-Type: application/json
 
 {
@@ -1448,9 +1448,9 @@ Trước đây, để dùng Spring, ta phải:
 
 ```java
 @SpringBootApplication
-public class PharmacyApplication {
+public class OmniOrderApplication {
     public static void main(String[] args) {
-        SpringApplication.run(PharmacyApplication.class, args);
+        SpringApplication.run(OmniOrderApplication.class, args);
     }
 }
 ```
@@ -1513,7 +1513,7 @@ Thay vì viết XML hoặc Java config, Spring Boot dùng `application.propertie
 
 ```properties
 # application.properties
-spring.application.name=pharmacy-app
+spring.application.name=omniorder-app
 
 # Database
 spring.datasource.url=jdbc:h2:mem:testdb
@@ -1525,7 +1525,7 @@ server.servlet.context-path=/api
 
 # Logging
 logging.level.root=INFO
-logging.level.com.my-pharmacy=DEBUG
+logging.level.com.omniorder=DEBUG
 ```
 
 Hoặc dùng YAML format `application.yml`:
@@ -1533,7 +1533,7 @@ Hoặc dùng YAML format `application.yml`:
 ```yaml
 spring:
   application:
-    name: pharmacy-app
+    name: omniorder-app
   datasource:
     url: jdbc:h2:mem:testdb
   jpa:
@@ -1592,10 +1592,10 @@ public class MedicineService {
     }
 }
 
-public class PharmacyController {
+public class OmniOrderController {
     private MedicineService service;
 
-    public PharmacyController() {
+    public OmniOrderController() {
         this.service = new MedicineService();  // Tạo thủ công
     }
 }
@@ -1635,11 +1635,11 @@ public class MedicineService {
 // 3. Controller
 @RestController
 @RequestMapping("/medicines")
-public class PharmacyController {
+public class OmniOrderController {
     private final MedicineService service;
 
     // Spring sẽ inject service
-    public PharmacyController(MedicineService service) {
+    public OmniOrderController(MedicineService service) {
         this.service = service;
     }
 
@@ -1658,12 +1658,12 @@ public class PharmacyController {
 2. Phân tích dependency:
    - MedicineRepository: không phụ thuộc ai → tạo trước
    - MedicineService: phụ thuộc MedicineRepository
-   - PharmacyController: phụ thuộc MedicineService
+   - OmniOrderController: phụ thuộc MedicineService
    │
 3. Tạo bean theo thứ tự:
    a) new MedicineRepository()
    b) new MedicineService(repository)
-   c) new PharmacyController(service)
+   c) new OmniOrderController(service)
    │
 4. Lưu tất cả bean vào ApplicationContext
    │
@@ -1676,7 +1676,7 @@ public class PharmacyController {
 ApplicationContext (IoC Container)
 ├── Bean: MedicineRepository (singleton)
 ├── Bean: MedicineService (singleton)
-├── Bean: PharmacyController (singleton)
+├── Bean: OmniOrderController (singleton)
 ├── Bean: ... (những bean khác)
 └── ...
 ```
@@ -1726,9 +1726,9 @@ public class MedicineService {
 ```java
 // Viết gọn:
 @SpringBootApplication
-public class PharmacyApplication {
+public class OmniOrderApplication {
     public static void main(String[] args) {
-        SpringApplication.run(PharmacyApplication.class, args);
+        SpringApplication.run(OmniOrderApplication.class, args);
     }
 }
 ```
@@ -2206,8 +2206,8 @@ public class AppConfig {
 
 ```xml
 <beans>
-    <bean id="medicineRepository" class="com.pharmacy.repository.MedicineRepository"/>
-    <bean id="medicineService" class="com.pharmacy.service.MedicineService">
+    <bean id="medicineRepository" class="com.OmniOrder.repository.MedicineRepository"/>
+    <bean id="medicineService" class="com.OmniOrder.service.MedicineService">
         <constructor-arg ref="medicineRepository"/>
     </bean>
 </beans>
@@ -2271,7 +2271,7 @@ Thay vì hard-code trong code, cấu hình được đặt trong file `applicati
 
 ```properties
 # application.properties
-spring.application.name=pharmacy-app
+spring.application.name=omniorder-app
 
 # Server
 server.port=8080
@@ -2285,7 +2285,7 @@ spring.jpa.hibernate.ddl-auto=create-drop
 
 # Logging
 logging.level.root=INFO
-logging.level.com.my-pharmacy=DEBUG
+logging.level.com.omniorder=DEBUG
 ```
 
 **Lợi ích:**
@@ -2304,7 +2304,7 @@ Thay vì properties, có thể dùng YAML (dễ đọc hơn):
 # application.yml
 spring:
   application:
-    name: pharmacy-app
+    name: omniorder-app
   datasource:
     url: jdbc:h2:mem:testdb
     username: sa
@@ -2321,7 +2321,7 @@ server:
 logging:
   level:
     root: INFO
-    com.my-pharmacy: DEBUG
+    com.omniorder: DEBUG
 ```
 
 ---
@@ -2348,7 +2348,7 @@ public class MedicineService {
 **Output:**
 
 ```
-App name: pharmacy-app
+App name: omniorder-app
 Log level: INFO
 ```
 
@@ -2358,7 +2358,7 @@ Log level: INFO
 
 ```java
 // application.properties
-app.name=pharmacy-app
+app.name=omniorder-app
 app.version=1.0.0
 app.db.host=localhost
 app.db.port=3306
@@ -2420,7 +2420,7 @@ logging.level.root=DEBUG
 **application-prod.properties:**
 
 ```properties
-spring.datasource.url=jdbc:mysql://prod-server:3306/pharmacy
+spring.datasource.url=jdbc:mysql://prod-server:3306/OmniOrder
 server.port=8081
 logging.level.root=INFO
 ```
@@ -2466,7 +2466,7 @@ public class ConfigService {
 **application.properties:**
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/pharmacy_db
+spring.datasource.url=jdbc:mysql://localhost:3306/omniorder_db
 spring.datasource.username=root
 spring.datasource.password=secret
 spring.jpa.hibernate.ddl-auto=update
@@ -2496,7 +2496,7 @@ public class DatabaseConfig {
         LocalContainerEntityManagerFactoryBean em =
             new LocalContainerEntityManagerFactoryBean();
         em.setDataSource(dataSource);
-        em.setPackagesToScan("com.pharmacy.model");
+        em.setPackagesToScan("com.OmniOrder.model");
         em.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
         return em.getObject();
     }
@@ -2605,7 +2605,7 @@ public class DataSourceConfig {
 **application.properties:**
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/pharmacy_db
+spring.datasource.url=jdbc:mysql://localhost:3306/omniorder_db
 spring.datasource.username=root
 spring.datasource.password=secret
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
@@ -2709,7 +2709,7 @@ mail.host=smtp.gmail.com
 mail.port=587
 mail.username=user@gmail.com
 mail.password=secret
-mail.from=noreply@pharmacy.com
+mail.from=noreply@OmniOrder.com
 mail.smtp.auth=true
 
 // MailProperties.java
@@ -2799,7 +2799,7 @@ Mỗi method trong Controller cần:
 
 ```java
 // MedicineController.java
-package com.pharmacy.controller;
+package com.OmniOrder.controller;
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
@@ -3995,11 +3995,11 @@ public class MedicineResponse {
 ## 💻 Ví dụ 3: Controller sử dụng DTO
 
 ```java
-package com.pharmacy.controller;
+package com.OmniOrder.controller;
 
-import com.pharmacy.model.Medicine;
-import com.pharmacy.dto.MedicineRequest;
-import com.pharmacy.dto.MedicineResponse;
+import com.OmniOrder.model.Medicine;
+import com.OmniOrder.dto.MedicineRequest;
+import com.OmniOrder.dto.MedicineResponse;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
 import javax.validation.Valid;
@@ -4179,7 +4179,7 @@ Xây dựng API hoàn chỉnh cho quản lý thuốc: GET, POST, PUT, DELETE v�
 ## 💻 Bước 1: Tạo Entity
 
 ```java
-package com.pharmacy.model;
+package com.OmniOrder.model;
 
 public class Medicine {
     private int id;
@@ -4226,7 +4226,7 @@ public class Medicine {
 ## 💻 Bước 2: Tạo Request DTO
 
 ```java
-package com.pharmacy.dto;
+package com.OmniOrder.dto;
 
 import javax.validation.constraints.*;
 
@@ -4274,7 +4274,7 @@ public class MedicineRequest {
 ## 💻 Bước 3: Tạo Response DTO
 
 ```java
-package com.pharmacy.dto;
+package com.OmniOrder.dto;
 
 public class MedicineResponse {
     private int id;
@@ -4308,9 +4308,9 @@ public class MedicineResponse {
 ## 💻 Bước 4: Tạo Service
 
 ```java
-package com.pharmacy.service;
+package com.OmniOrder.service;
 
-import com.pharmacy.model.Medicine;
+import com.OmniOrder.model.Medicine;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
@@ -4384,12 +4384,12 @@ public class MedicineService {
 ## 💻 Bước 5: Tạo Controller
 
 ```java
-package com.pharmacy.controller;
+package com.OmniOrder.controller;
 
-import com.pharmacy.model.Medicine;
-import com.pharmacy.dto.MedicineRequest;
-import com.pharmacy.dto.MedicineResponse;
-import com.pharmacy.service.MedicineService;
+import com.OmniOrder.model.Medicine;
+import com.OmniOrder.dto.MedicineRequest;
+import com.OmniOrder.dto.MedicineResponse;
+import com.OmniOrder.service.MedicineService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.ResponseEntity;
@@ -4658,7 +4658,7 @@ Request → Controller → Exception ↓
 ### **1️⃣ Tạo GlobalExceptionHandler**
 
 ```java
-package com.pharmacy.exception;
+package com.OmniOrder.exception;
 
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -4957,7 +4957,7 @@ GlobalExceptionHandler (nếu có lỗi)
 ## 💻 **Bước 1: Entity (Medicine.java)**
 
 ```java
-package com.pharmacy.model;
+package com.OmniOrder.model;
 
 import javax.persistence.*;
 
@@ -5030,7 +5030,7 @@ public class Medicine {
 ## 💻 **Bước 2: Request DTO (MedicineRequest.java)**
 
 ```java
-package com.pharmacy.dto;
+package com.OmniOrder.dto;
 
 import javax.validation.constraints.*;
 
@@ -5078,9 +5078,9 @@ public class MedicineRequest {
 ## 💻 **Bước 3: Response DTO (MedicineResponse.java)**
 
 ```java
-package com.pharmacy.dto;
+package com.OmniOrder.dto;
 
-import com.pharmacy.model.Medicine;
+import com.OmniOrder.model.Medicine;
 import java.time.LocalDateTime;
 
 public class MedicineResponse {
@@ -5123,7 +5123,7 @@ public class MedicineResponse {
 ## 💻 **Bước 4: Custom Exception**
 
 ```java
-package com.pharmacy.exception;
+package com.OmniOrder.exception;
 
 // ResourceNotFoundException.java
 public class ResourceNotFoundException extends RuntimeException {
@@ -5145,9 +5145,9 @@ public class InvalidOperationException extends RuntimeException {
 ## 💻 **Bước 5: Repository (MedicineRepository.java)**
 
 ```java
-package com.pharmacy.repository;
+package com.OmniOrder.repository;
 
-import com.pharmacy.model.Medicine;
+import com.OmniOrder.model.Medicine;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.util.List;
@@ -5164,14 +5164,14 @@ public interface MedicineRepository extends JpaRepository<Medicine, Integer> {
 ## 💻 **Bước 6: Service (MedicineService.java)**
 
 ```java
-package com.pharmacy.service;
+package com.OmniOrder.service;
 
-import com.pharmacy.model.Medicine;
-import com.pharmacy.dto.MedicineRequest;
-import com.pharmacy.dto.MedicineResponse;
-import com.pharmacy.repository.MedicineRepository;
-import com.pharmacy.exception.ResourceNotFoundException;
-import com.pharmacy.exception.InvalidOperationException;
+import com.OmniOrder.model.Medicine;
+import com.OmniOrder.dto.MedicineRequest;
+import com.OmniOrder.dto.MedicineResponse;
+import com.OmniOrder.repository.MedicineRepository;
+import com.OmniOrder.exception.ResourceNotFoundException;
+import com.OmniOrder.exception.InvalidOperationException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
@@ -5284,11 +5284,11 @@ public class MedicineService {
 ## 💻 **Bước 7: Controller (MedicineController.java)**
 
 ```java
-package com.pharmacy.controller;
+package com.OmniOrder.controller;
 
-import com.pharmacy.dto.MedicineRequest;
-import com.pharmacy.dto.MedicineResponse;
-import com.pharmacy.service.MedicineService;
+import com.OmniOrder.dto.MedicineRequest;
+import com.OmniOrder.dto.MedicineResponse;
+import com.OmniOrder.service.MedicineService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -5372,7 +5372,7 @@ public class MedicineController {
 ## 💻 **Bước 8: Global Exception Handler (GlobalExceptionHandler.java)**
 
 ```java
-package com.pharmacy.exception;
+package com.OmniOrder.exception;
 
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
@@ -5965,19 +5965,19 @@ mysql>
 
 ---
 
-## 🗄️ **3️⃣ Tạo Database cho Pharmacy App**
+## 🗄️ **3️⃣ Tạo Database cho OmniOrder App**
 
 **Cách 1: Dùng Terminal (MySQL CLI)**
 
 ```sql
 -- Tạo database mới
-CREATE DATABASE pharmacy_db;
+CREATE DATABASE omniorder_db;
 
 -- Kiểm tra database đã tạo
 SHOW DATABASES;
 
 -- Chọn database
-USE pharmacy_db;
+USE omniorder_db;
 
 -- Kiểm tra (output: Database changed)
 ```
@@ -5987,7 +5987,7 @@ USE pharmacy_db;
 ```
 1. Mở http://localhost/phpmyadmin
 2. Nhấp "New" (bên trái)
-3. Nhập tên database: pharmacy_db
+3. Nhập tên database: omniorder_db
 4. Nhấp Create ✅
 ```
 
@@ -6022,7 +6022,7 @@ Tạo/sửa file `src/main/resources/application.properties`:
 
 ```properties
 # MySQL Connection (Laragon Default)
-spring.datasource.url=jdbc:mysql://localhost:3306/pharmacy_db
+spring.datasource.url=jdbc:mysql://localhost:3306/omniorder_db
 spring.datasource.username=root
 spring.datasource.password=
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
@@ -6042,13 +6042,13 @@ server.port=8080
 - ✅ **Username:** root (Laragon mặc định)
 - ✅ **Password:** (trống - không cần)
 - ✅ **Port:** 3306 (mặc định MySQL)
-- ✅ **Database:** pharmacy_db (vừa tạo)
+- ✅ **Database:** omniorder_db (vừa tạo)
 
 **Giải thích:**
 
 | Config                                    | Ý nghĩa                             | Laragon                                   |
 | ----------------------------------------- | ----------------------------------- | ----------------------------------------- |
-| `spring.datasource.url`                   | MySQL server địa chỉ + database     | `jdbc:mysql://localhost:3306/pharmacy_db` |
+| `spring.datasource.url`                   | MySQL server địa chỉ + database     | `jdbc:mysql://localhost:3306/omniorder_db` |
 | `spring.datasource.username`              | Tên user                            | `root`                                    |
 | `spring.datasource.password`              | Mật khẩu                            | (trống)                                   |
 | `spring.jpa.hibernate.ddl-auto=update`    | Tự động tạo/cập nhật bảng từ entity | ✅ Dùng cho dev                           |
@@ -6062,7 +6062,7 @@ server.port=8080
 **application-dev.properties** (phát triển):
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/pharmacy_db_dev
+spring.datasource.url=jdbc:mysql://localhost:3306/omniorder_db_dev
 spring.datasource.username=root
 spring.datasource.password=
 spring.jpa.hibernate.ddl-auto=create-drop
@@ -6072,8 +6072,8 @@ spring.jpa.show-sql=true
 **application-prod.properties** (production):
 
 ```properties
-spring.datasource.url=jdbc:mysql://mysql-server:3306/pharmacy_db
-spring.datasource.username=pharmacy_user
+spring.datasource.url=jdbc:mysql://mysql-server:3306/omniorder_db
+spring.datasource.username=OmniOrder_user
 spring.datasource.password=${DB_PASSWORD}
 spring.jpa.hibernate.ddl-auto=validate
 spring.jpa.show-sql=false
@@ -6117,7 +6117,7 @@ Hibernate: CREATE TABLE medicines...
 INFO 12345 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator      : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
 INFO 12345 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
 INFO 12345 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http)
-INFO 12345 --- [           main] c.e.p.PharmacyAppApplication             : Started PharmacyAppApplication
+INFO 12345 --- [           main] c.e.p.OmniOrderAppApplication             : Started OmniOrderAppApplication
 ```
 
 **Nếu có lỗi:**
@@ -6129,9 +6129,9 @@ Cannot get a connection, pool error Timeout waiting for idle object
 **Giải pháp (Laragon):**
 
 1. ✅ Mở Laragon → Kiểm tra MySQL status = **Running**
-2. ✅ Mở phpMyAdmin → Kiểm tra `pharmacy_db` tồn tại
+2. ✅ Mở phpMyAdmin → Kiểm tra `omniorder_db` tồn tại
 3. ✅ Kiểm tra `application.properties` có đúng:
-   - `url=jdbc:mysql://localhost:3306/pharmacy_db`
+   - `url=jdbc:mysql://localhost:3306/omniorder_db`
    - `username=root`
    - `password=` (trống)
 4. ✅ Thử lại: `mvn spring-boot:run`
@@ -6178,14 +6178,14 @@ public class Medicine {
 
 ```
 1. Mở http://localhost/phpmyadmin
-2. Chọn database: pharmacy_db
+2. Chọn database: omniorder_db
 3. Xem bảng medicines ✅
 ```
 
 **Cách 2: Terminal (MySQL CLI)**
 
 ```bash
-mysql -u root pharmacy_db
+mysql -u root omniorder_db
 
 # Trong MySQL:
 SHOW TABLES;
@@ -6196,7 +6196,7 @@ DESC medicines;
 
 ```bash
 # Mở Laragon → Terminal
-mysql -u root pharmacy_db
+mysql -u root omniorder_db
 SHOW TABLES;
 DESC medicines;
 ```
@@ -6219,13 +6219,13 @@ DESC medicines;
 
 ```java
 @SpringBootApplication
-public class PharmacyAppApplication {
+public class OmniOrderAppApplication {
 
     @Autowired
     private DataSource dataSource;
 
     public static void main(String[] args) {
-        SpringApplication.run(PharmacyAppApplication.class, args);
+        SpringApplication.run(OmniOrderAppApplication.class, args);
     }
 
     @PostConstruct
@@ -6247,7 +6247,7 @@ public class PharmacyAppApplication {
 
 ```
 ✅ Database connected successfully!
-URL: jdbc:mysql://localhost:3306/pharmacy_db
+URL: jdbc:mysql://localhost:3306/omniorder_db
 ```
 
 ---
@@ -6256,7 +6256,7 @@ URL: jdbc:mysql://localhost:3306/pharmacy_db
 
 - ✅ Laragon cài đặt và MySQL running
 - ✅ phpMyAdmin accessible: http://localhost/phpmyadmin
-- ✅ Database `pharmacy_db` tạo thành công
+- ✅ Database `omniorder_db` tạo thành công
 - ✅ pom.xml có mysql-connector-java và spring-boot-starter-data-jpa
 - ✅ application.properties có spring.datasource.url/username/password
 - ✅ spring.jpa.hibernate.ddl-auto = update
@@ -6269,11 +6269,11 @@ URL: jdbc:mysql://localhost:3306/pharmacy_db
 
 1. ✍️ Mở Laragon → Start All (MySQL running)
 2. ✍️ Mở phpMyAdmin (http://localhost/phpmyadmin)
-3. ✍️ Tạo database `pharmacy_db`
+3. ✍️ Tạo database `omniorder_db`
 4. ✍️ Thêm mysql-connector-java vào pom.xml
 5. ✍️ Cấu hình application.properties:
    ```properties
-   spring.datasource.url=jdbc:mysql://localhost:3306/pharmacy_db
+   spring.datasource.url=jdbc:mysql://localhost:3306/omniorder_db
    spring.datasource.username=root
    spring.datasource.password=
    ```
@@ -6287,7 +6287,7 @@ URL: jdbc:mysql://localhost:3306/pharmacy_db
 | Bước                          | Hành động                                               |
 | ----------------------------- | ------------------------------------------------------- |
 | **1. Cài MySQL**              | Tải từ mysql.com, cài đặt, kiểm tra `mysql --version`   |
-| **2. Tạo database**           | `CREATE DATABASE pharmacy_db;`                          |
+| **2. Tạo database**           | `CREATE DATABASE omniorder_db;`                          |
 | **3. pom.xml**                | Thêm mysql-connector-java, spring-boot-starter-data-jpa |
 | **4. application.properties** | Cấu hình url, username, password, ddl-auto              |
 | **5. Run app**                | `mvn spring-boot:run`                                   |
@@ -6340,10 +6340,10 @@ Một entity cần có `@Entity` và một khóa chính được đánh dấu b�
 
 ## 3. Tạo entity `Medicine`
 
-Tạo file `Medicine.java` trong package `com.my_pharmacy.pharmacy_app.entity`:
+Tạo file `Medicine.java` trong package `com.omniorder.omniorder_app.entity`:
 
 ```java
-package com.my_pharmacy.pharmacy_app.entity;
+package com.omniorder.omniorder_app.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -6436,9 +6436,9 @@ spring.jpa.hibernate.ddl-auto=update
 
 Ở môi trường phát triển, Hibernate có thể dùng entity để tạo hoặc cập nhật cấu trúc bảng khi ứng dụng khởi động. Ví dụ entity trên mô tả bảng `medicines` với các cột `id`, `name`, `price`, `quantity`.
 
-`ddl-auto=update` không phải công cụ migration đáng tin cậy cho production: nó không thay thế việc quản lý thay đổi schema có kiểm soát. Trước khi chạy ứng dụng, cần bảo đảm MySQL và database `pharmacy_db` đã được cấu hình như Bài 19.
+`ddl-auto=update` không phải công cụ migration đáng tin cậy cho production: nó không thay thế việc quản lý thay đổi schema có kiểm soát. Trước khi chạy ứng dụng, cần bảo đảm MySQL và database `omniorder_db` đã được cấu hình như Bài 19.
 
-Entity phải nằm trong package được Spring Boot/JPA quét. Đặt dưới `com.my_pharmacy.pharmacy_app` như ví dụ sẽ nằm dưới package gốc của ứng dụng.
+Entity phải nằm trong package được Spring Boot/JPA quét. Đặt dưới `com.omniorder.omniorder_app` như ví dụ sẽ nằm dưới package gốc của ứng dụng.
 
 ## 6. Vòng đời entity căn bản
 
@@ -6519,12 +6519,12 @@ Repository tập trung vào truy cập dữ liệu. Quy tắc nghiệp vụ như
 
 ## 2. Tạo `MedicineRepository`
 
-Với entity `Medicine` ở Bài 20, tạo file `MedicineRepository.java` trong package `com.my_pharmacy.pharmacy_app.repository`:
+Với entity `Medicine` ở Bài 20, tạo file `MedicineRepository.java` trong package `com.omniorder.omniorder_app.repository`:
 
 ```java
-package com.my_pharmacy.pharmacy_app.repository;
+package com.omniorder.omniorder_app.repository;
 
-import com.my_pharmacy.pharmacy_app.entity.Medicine;
+import com.omniorder.omniorder_app.entity.Medicine;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
@@ -6624,7 +6624,7 @@ Nếu tên truy vấn trở nên quá dài hoặc điều kiện phức tạp, c
 
 Gọi repository trực tiếp là thao tác dữ liệu, không tự tạo endpoint HTTP. Ở các bài sau, controller nhận request, service xử lý nghiệp vụ và gọi repository để đọc/ghi dữ liệu.
 
-Trong project, package `repository` nằm dưới package gốc `com.my_pharmacy.pharmacy_app`, vì vậy component scanning mặc định có thể tìm thấy repository.
+Trong project, package `repository` nằm dưới package gốc `com.omniorder.omniorder_app`, vì vậy component scanning mặc định có thể tìm thấy repository.
 
 ## 7. Lưu ý khi dùng
 
@@ -8456,7 +8456,7 @@ Nếu kết quả khác mong đợi, test thất bại để người phát tri�
 
 ## 4. Unit test và Spring Boot test
 
-`StockCalculatorTest` ở trên không dùng `@SpringBootTest`, vì chỉ kiểm tra logic Java. Test hiện có của project là `PharmacyAppApplicationTests.contextLoads()`, dùng `@SpringBootTest` để kiểm tra ứng dụng có thể khởi tạo Spring context; nó không thay thế test logic tính tồn kho.
+`StockCalculatorTest` ở trên không dùng `@SpringBootTest`, vì chỉ kiểm tra logic Java. Test hiện có của project là `OmniOrderAppApplicationTests.contextLoads()`, dùng `@SpringBootTest` để kiểm tra ứng dụng có thể khởi tạo Spring context; nó không thay thế test logic tính tồn kho.
 
 Các class `StockCalculator` và `StockCalculatorTest` trong bài là ví dụ minh họa, chưa được thêm vào project. Khi có test thật, Maven Wrapper của project có thể chạy test bằng `.\mvnw.cmd test` trên Windows. Unit test được chọn có thể chạy riêng bằng `.\mvnw.cmd "-Dtest=StockCalculatorTest" test` nếu class test đó tồn tại.
 
@@ -8814,7 +8814,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MedicineRepositoryIntegrationTest {
     @Container
     static final MySQLContainer<?> mysql = new MySQLContainer<>("mysql:8.4")
-            .withDatabaseName("pharmacy_test")
+            .withDatabaseName("OmniOrder_test")
             .withUsername("test")
             .withPassword("test");
 
@@ -8884,7 +8884,7 @@ src/test/resources/application-test.properties
 Ví dụ cấu hình H2 biệt lập:
 
 ```properties
-spring.datasource.url=jdbc:h2:mem:pharmacy-test
+spring.datasource.url=jdbc:h2:mem:OmniOrder-test
 spring.datasource.driver-class-name=org.h2.Driver
 spring.datasource.username=sa
 spring.datasource.password=
@@ -8999,7 +8999,7 @@ Cần dependency `spring-boot-starter-aop` (project hiện chưa khai báo; `@Tr
 public class ExecutionTimeAspect {
     private static final Logger log = LoggerFactory.getLogger(ExecutionTimeAspect.class);
 
-    @Around("execution(* com.example.pharmacy.service..*(..))")
+    @Around("execution(* com.example.OmniOrder.service..*(..))")
     public Object measure(ProceedingJoinPoint joinPoint) throws Throwable {
         long start = System.nanoTime();
         try {
@@ -9490,8 +9490,8 @@ Tránh phải sửa code để thay đổi lịch theo môi trường:
 
 ```java
 @Scheduled(
-    cron = "${pharmacy.jobs.expiry-check-cron:0 0 2 * * *}",
-    zone = "${pharmacy.jobs.zone:Asia/Ho_Chi_Minh}"
+    cron = "${OmniOrder.jobs.expiry-check-cron:0 0 2 * * *}",
+    zone = "${OmniOrder.jobs.zone:Asia/Ho_Chi_Minh}"
 )
 public void checkExpiringBatches() {
     expiryAlertService.notifyBatchesExpiringSoon();
@@ -9499,8 +9499,8 @@ public void checkExpiringBatches() {
 ```
 
 ```properties
-pharmacy.jobs.expiry-check-cron=0 0 2 * * *
-pharmacy.jobs.zone=Asia/Ho_Chi_Minh
+OmniOrder.jobs.expiry-check-cron=0 0 2 * * *
+OmniOrder.jobs.zone=Asia/Ho_Chi_Minh
 ```
 
 Giá trị sau dấu `:` là mặc định nếu property chưa được khai báo. Có thể dùng property riêng cho từng profile để tắt hoặc đổi lịch ở môi trường phù hợp.
@@ -9547,8 +9547,8 @@ public class ExpiryCheckJob {
         this.expiryAlertService = expiryAlertService;
     }
 
-    @Scheduled(cron = "${pharmacy.jobs.expiry-check-cron:0 0 2 * * *}",
-               zone = "${pharmacy.jobs.zone:Asia/Ho_Chi_Minh}")
+    @Scheduled(cron = "${OmniOrder.jobs.expiry-check-cron:0 0 2 * * *}",
+               zone = "${OmniOrder.jobs.zone:Asia/Ho_Chi_Minh}")
     public void checkExpiringBatches() {
         expiryAlertService.notifyBatchesExpiringSoon();
     }
@@ -9750,7 +9750,7 @@ Upload an toàn cần giới hạn kích thước, kiểm tra nội dung và quy
 Ứng dụng nhà thuốc có thể gọi hệ thống khác để lấy thông tin nhà cung cấp, gửi thông báo hoặc tạo yêu cầu vận chuyển:
 
 ```text
-Ứng dụng Pharmacy → HTTP request → API nhà cung cấp
+Ứng dụng OmniOrder → HTTP request → API nhà cung cấp
                   ← HTTP response ←
 ```
 
@@ -9854,8 +9854,8 @@ Fallback chỉ phù hợp khi nghiệp vụ cho phép: ví dụ hiển thị th�
 ## 6. Ví dụ: timeout khi tạo đơn với nhà cung cấp
 
 ```text
-Pharmacy gửi POST tạo đơn → nhà cung cấp tạo đơn
-                          → response bị mất → Pharmacy timeout
+OmniOrder gửi POST tạo đơn → nhà cung cấp tạo đơn
+                          → response bị mất → OmniOrder timeout
 ```
 
 Nếu gửi lại ngay, nhà cung cấp có thể tạo **hai đơn**. Giải pháp phụ thuộc hợp đồng API: tạo một idempotency key ổn định cho cùng thao tác và gửi lại đúng key khi retry, nếu nhà cung cấp hỗ trợ. Nếu không có hỗ trợ đó, cần cơ chế tra cứu/đối soát trạng thái trước khi quyết định thử lại; không giả định thao tác đã thất bại.
@@ -9975,7 +9975,7 @@ Ví dụ trong cấu hình ứng dụng:
 
 ```properties
 logging.level.root=INFO
-logging.level.com.my_pharmacy.pharmacy_app=DEBUG
+logging.level.com.omniorder.omniorder_app=DEBUG
 ```
 
 `root` là mức chung; dòng thứ hai đặt mức riêng cho package ứng dụng và các package con. Ở production thường bắt đầu với `INFO`, chỉ bật `DEBUG` có kiểm soát khi chẩn đoán vì log chi tiết có thể nhiều và chứa dữ liệu nhạy cảm. Cấu hình khác nhau bằng profile hoặc biến môi trường khi cần.
@@ -10573,7 +10573,7 @@ spring.datasource.hikari.idle-timeout=300000
 spring.datasource.hikari.max-lifetime=1200000
 
 # JDBC
-spring.datasource.url=jdbc:mysql://localhost:3306/pharmacy
+spring.datasource.url=jdbc:mysql://localhost:3306/OmniOrder
 spring.datasource.username=root
 spring.datasource.password=password
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
@@ -11018,7 +11018,7 @@ FROM openjdk:17-slim
 WORKDIR /app
 
 # Bước 3: Copy file JAR từ máy build vào container
-COPY target/pharmacy-app.jar app.jar
+COPY target/omniorder-app.jar app.jar
 
 # Bước 4: Expose port
 EXPOSE 8080
@@ -11031,7 +11031,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 - `FROM openjdk:17-slim`: Base image đã có Java 17 (slim = nhẹ, không cần Linux tools thêm)
 - `WORKDIR /app`: Tất cả lệnh sau sẽ chạy trong `/app`
-- `COPY target/pharmacy-app.jar app.jar`: Copy JAR từ build local vào container
+- `COPY target/omniorder-app.jar app.jar`: Copy JAR từ build local vào container
 - `EXPOSE 8080`: Khai báo port (chỉ là documentation, không tự động publish)
 - `ENTRYPOINT`: Lệnh chạy khi container start
 
@@ -11042,10 +11042,10 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 mvn clean package -DskipTests
 
 # 2. Build Docker image
-docker build -t pharmacy-app:latest .
+docker build -t omniorder-app:latest .
 
 # 3. Chạy container
-docker run -p 8080:8080 pharmacy-app:latest
+docker run -p 8080:8080 omniorder-app:latest
 
 # 4. Test
 curl http://localhost:8080/api/medicines
@@ -11067,7 +11067,7 @@ RUN mvn clean package -DskipTests
 # Stage 2: Runtime (nhẹ)
 FROM openjdk:17-slim
 WORKDIR /app
-COPY --from=builder /build/target/pharmacy-app.jar app.jar
+COPY --from=builder /build/target/omniorder-app.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
 ```
@@ -11090,31 +11090,31 @@ Stage 1 chỉ dùng để build, stage 2 chỉ copy kết quả → image nhẹ 
 ```bash
 docker run \
   -p 8080:8080 \
-  -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/pharmacy \
+  -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/OmniOrder \
   -e SPRING_DATASOURCE_USERNAME=root \
   -e SPRING_DATASOURCE_PASSWORD=secret \
   -e SPRING_PROFILES_ACTIVE=prod \
-  pharmacy-app:latest
+  omniorder-app:latest
 ```
 
 **Hoặc dùng file `.env`:**
 
 ```bash
 # .env
-SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/pharmacy
+SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/OmniOrder
 SPRING_DATASOURCE_USERNAME=root
 SPRING_DATASOURCE_PASSWORD=secret
 SPRING_PROFILES_ACTIVE=prod
 
 # Chạy
-docker run --env-file .env -p 8080:8080 pharmacy-app:latest
+docker run --env-file .env -p 8080:8080 omniorder-app:latest
 ```
 
 **Trong application.properties:**
 
 ```properties
 # application.properties
-spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/pharmacy}
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/OmniOrder}
 spring.datasource.username=${SPRING_DATASOURCE_USERNAME:root}
 spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:password}
 spring.profiles.active=${SPRING_PROFILES_ACTIVE:dev}
@@ -11134,44 +11134,44 @@ Giá trị sau `:` là mặc định nếu environment variable không được 
 version: "3.8"
 
 services:
-  pharmacy-app:
+  omniorder-app:
     build: .
     ports:
       - "8080:8080"
     environment:
-      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/pharmacy
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/OmniOrder
       SPRING_DATASOURCE_USERNAME: root
-      SPRING_DATASOURCE_PASSWORD: pharmacy123
+      SPRING_DATASOURCE_PASSWORD: OmniOrder123
       SPRING_PROFILES_ACTIVE: prod
     depends_on:
       - mysql
     networks:
-      - pharmacy-network
+      - OmniOrder-network
 
   mysql:
     image: mysql:8
     ports:
       - "3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: pharmacy123
-      MYSQL_DATABASE: pharmacy
+      MYSQL_ROOT_PASSWORD: OmniOrder123
+      MYSQL_DATABASE: OmniOrder
     volumes:
       - mysql-data:/var/lib/mysql
     networks:
-      - pharmacy-network
+      - OmniOrder-network
 
   redis:
     image: redis:7-alpine
     ports:
       - "6379:6379"
     networks:
-      - pharmacy-network
+      - OmniOrder-network
 
 volumes:
   mysql-data:
 
 networks:
-  pharmacy-network:
+  OmniOrder-network:
     driver: bridge
 ```
 
@@ -11182,7 +11182,7 @@ networks:
 docker-compose up -d
 
 # Xem log
-docker-compose logs pharmacy-app
+docker-compose logs omniorder-app
 
 # Dừng
 docker-compose down
@@ -11193,7 +11193,7 @@ docker-compose down -v
 
 **Lợi ích:**
 
-- `depends_on`: pharmacy-app chờ mysql khởi động xong
+- `depends_on`: omniorder-app chờ mysql khởi động xong
 - `networks`: các container có thể giao tiếp bằng hostname (ví dụ `mysql:3306`)
 - `volumes`: lưu giữ database khi container dừng
 - Một lệnh start/stop tất cả
@@ -11220,7 +11220,7 @@ RUN groupadd -r appuser && useradd -r -g appuser appuser
 WORKDIR /app
 
 # Copy JAR
-COPY target/pharmacy-app.jar app.jar
+COPY target/omniorder-app.jar app.jar
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
@@ -11250,7 +11250,7 @@ docker logs <container-id>
 docker exec -it <container-id> /bin/bash
 
 # Inspect image
-docker inspect pharmacy-app:latest
+docker inspect omniorder-app:latest
 ```
 
 ## 🏋️ Bài tập
@@ -11285,7 +11285,7 @@ Docker containerize ứng dụng để nhất quán từ dev đến production. 
    - **Dockerfile:** File kịch bản để xây dựng image.
    - `FROM openjdk:17-slim` — Base image (Java 17)
    - `WORKDIR /app` — Thư mục làm việc
-   - `COPY target/pharmacy-app.jar app.jar` — Copy JAR vào
+   - `COPY target/omniorder-app.jar app.jar` — Copy JAR vào
    - `EXPOSE 8080` — Khai báo port
    - `ENTRYPOINT ["java", "-jar", "app.jar"]` — Lệnh chạy
 
@@ -11416,7 +11416,7 @@ jobs:
         run: mvn test
 
       - name: Build Docker image
-        run: docker build -t pharmacy-app:${{ github.sha }} .
+        run: docker build -t omniorder-app:${{ github.sha }} .
 
       - name: Login to Docker Hub
         uses: docker/login-action@v2
@@ -11425,7 +11425,7 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       - name: Push Docker image
-        run: docker push pharmacy-app:${{ github.sha }}
+        run: docker push omniorder-app:${{ github.sha }}
 ```
 
 **Giải thích:**
@@ -11449,12 +11449,12 @@ Kết quả của quá trình build: JAR file, Docker image, v.v.
 - name: Upload JAR artifact
   uses: actions/upload-artifact@v3
   with:
-    name: pharmacy-app.jar
-    path: target/pharmacy-app.jar
+    name: omniorder-app.jar
+    path: target/omniorder-app.jar
 
 - name: Upload Docker image
   # Có thể push lên Docker Hub hoặc GitHub Container Registry
-  run: docker push pharmacy-app:${{ github.sha }}
+  run: docker push omniorder-app:${{ github.sha }}
 ```
 
 **Dùng artifact:**
@@ -11484,12 +11484,12 @@ Cấu hình secret ở **GitHub → Settings → Secrets and variables → Actio
 
 ```bash
 # .env.example (commit vào git)
-SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/pharmacy
+SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/OmniOrder
 SPRING_DATASOURCE_USERNAME=root
 SPRING_DATASOURCE_PASSWORD=CHANGE_ME
 
 # .env (không commit)
-SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/pharmacy
+SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/OmniOrder
 SPRING_DATASOURCE_USERNAME=root
 SPRING_DATASOURCE_PASSWORD=actualpassword
 ```
@@ -11527,7 +11527,7 @@ kubectl create secret generic app-secrets \
     chmod 600 ~/.ssh/id_rsa
     ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST << 'EOF'
       cd /app
-      docker pull pharmacy-app:${{ github.sha }}
+      docker pull omniorder-app:${{ github.sha }}
       docker-compose down
       docker-compose up -d
     EOF
@@ -11540,8 +11540,8 @@ kubectl create secret generic app-secrets \
   uses: aws-actions/amazon-ecs-deploy-task-definition@v1
   with:
     task-definition: task-definition.json
-    service: pharmacy-service
-    cluster: pharmacy-cluster
+    service: OmniOrder-service
+    cluster: OmniOrder-cluster
 ```
 
 **Cách 3: Kubernetes**
@@ -11549,8 +11549,8 @@ kubectl create secret generic app-secrets \
 ```yaml
 - name: Deploy to Kubernetes
   run: |
-    kubectl set image deployment/pharmacy-app \
-      pharmacy-app=pharmacy-app:${{ github.sha }}
+    kubectl set image deployment/omniorder-app \
+      omniorder-app=omniorder-app:${{ github.sha }}
 ```
 
 ## 7. Giám sát + Rollback
@@ -11592,7 +11592,7 @@ kubectl create secret generic app-secrets \
 ## 9. Ví dụ CI/CD đầy đủ cho nhà thuốc
 
 ```yaml
-name: Pharmacy CI/CD
+name: OmniOrder CI/CD
 
 on:
   push:
@@ -11610,7 +11610,7 @@ jobs:
         image: mysql:8
         env:
           MYSQL_ROOT_PASSWORD: password
-          MYSQL_DATABASE: pharmacy_test
+          MYSQL_DATABASE: OmniOrder_test
         options: >-
           --health-cmd="mysqladmin ping"
           --health-interval=10s
@@ -11652,7 +11652,7 @@ jobs:
         run: mvn clean package -DskipTests
 
       - name: Build Docker image
-        run: docker build -t pharmacy-app:${{ github.sha }} .
+        run: docker build -t omniorder-app:${{ github.sha }} .
 
       - name: Login to Docker Hub
         uses: docker/login-action@v2
@@ -11662,10 +11662,10 @@ jobs:
 
       - name: Push Docker image
         run: |
-          docker push pharmacy-app:${{ github.sha }}
+          docker push omniorder-app:${{ github.sha }}
           if [ "${{ github.ref }}" == "refs/heads/main" ]; then
-            docker tag pharmacy-app:${{ github.sha }} pharmacy-app:latest
-            docker push pharmacy-app:latest
+            docker tag omniorder-app:${{ github.sha }} omniorder-app:latest
+            docker push omniorder-app:latest
           fi
 
   deploy:
@@ -11683,8 +11683,8 @@ jobs:
           echo "$DEPLOY_KEY" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST << 'EOF'
-            cd /app/pharmacy
-            docker pull pharmacy-app:${{ github.sha }}
+            cd /app/OmniOrder
+            docker pull omniorder-app:${{ github.sha }}
             export IMAGE_TAG=${{ github.sha }}
             docker-compose down
             docker-compose up -d
@@ -11703,7 +11703,7 @@ jobs:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
             {
-              "text": "✅ Pharmacy deployed successfully",
+              "text": "✅ OmniOrder deployed successfully",
               "blocks": [
                 {
                   "type": "section",
@@ -11722,7 +11722,7 @@ jobs:
           webhook-url: ${{ secrets.SLACK_WEBHOOK }}
           payload: |
             {
-              "text": "❌ Pharmacy deployment failed",
+              "text": "❌ OmniOrder deployment failed",
               "blocks": [
                 {
                   "type": "section",
@@ -11879,14 +11879,14 @@ class CustomReadinessIndicator implements HealthIndicator {
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: pharmacy-app
+  name: omniorder-app
 spec:
   replicas: 3
   template:
     spec:
       containers:
         - name: app
-          image: pharmacy-app:latest
+          image: omniorder-app:latest
 
           # Readiness probe: kiểm tra app sẵn sàng
           readinessProbe:
@@ -11953,10 +11953,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class PharmacyAppApplication {
+public class OmniOrderAppApplication {
 
     public static void main(String[] args) {
-        SpringApplication app = new SpringApplication(PharmacyAppApplication.class);
+        SpringApplication app = new SpringApplication(OmniOrderAppApplication.class);
 
         // Thêm shutdown hook
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -12005,7 +12005,7 @@ class ShutdownListener {
 FROM openjdk:17-slim
 
 WORKDIR /app
-COPY target/pharmacy-app.jar app.jar
+COPY target/omniorder-app.jar app.jar
 
 # Graceful shutdown: chờ 30s trước kill -9
 STOPSIGNAL SIGTERM
@@ -12022,7 +12022,7 @@ ENTRYPOINT ["java", "-jar", "app.jar"]
 
 ```yaml
 services:
-  pharmacy-app:
+  omniorder-app:
     build: .
     ports:
       - "8080:8080"
@@ -12044,7 +12044,7 @@ docker-compose up -d
 docker-compose down
 
 # Xem log
-docker-compose logs pharmacy-app
+docker-compose logs omniorder-app
 ```
 
 ## 7. Kubernetes + Graceful shutdown
@@ -12055,22 +12055,22 @@ docker-compose logs pharmacy-app
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: pharmacy-app
+  name: omniorder-app
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: pharmacy-app
+      app: omniorder-app
   template:
     metadata:
       labels:
-        app: pharmacy-app
+        app: omniorder-app
     spec:
       terminationGracePeriodSeconds: 30 # Chờ 30s trước kill
 
       containers:
-        - name: pharmacy-app
-          image: pharmacy-app:latest
+        - name: omniorder-app
+          image: omniorder-app:latest
           ports:
             - containerPort: 8080
 
@@ -12105,10 +12105,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: pharmacy-service
+  name: OmniOrder-service
 spec:
   selector:
-    app: pharmacy-app
+    app: omniorder-app
   ports:
     - port: 80
       targetPort: 8080
@@ -12153,7 +12153,7 @@ logging.level.root=INFO
 **Output:**
 
 ```
-2024-12-01 22:50:00 INFO  PharmacyAppApplication : Started PharmacyAppApplication
+2024-12-01 22:50:00 INFO  OmniOrderAppApplication : Started OmniOrderAppApplication
 2024-12-01 22:50:05 INFO  DispatcherServlet : Completed initialization
 2024-12-01 22:55:00 INFO  ShutdownListener : Stopping ScheduledThreadPoolExecutor...
 2024-12-01 22:55:01 INFO  ShutdownListener : Stopping ApplicationEventMulticaster...
@@ -12440,7 +12440,7 @@ spring.kafka.producer.value-serializer=org.springframework.kafka.support.seriali
 
 # Consumer config
 spring.kafka.consumer.bootstrap-servers=localhost:9092
-spring.kafka.consumer.group-id=pharmacy-app
+spring.kafka.consumer.group-id=omniorder-app
 spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
 spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer
 spring.kafka.consumer.properties.spring.json.trusted.packages=*
@@ -12653,7 +12653,7 @@ class DlqConsumer {
 }
 ```
 
-## 8. Real-world example: Pharmacy order system
+## 8. Real-world example: OmniOrder order system
 
 **Scenario:**
 
@@ -12835,7 +12835,7 @@ services:
     depends_on:
       - kafka
 
-  pharmacy-app:
+  omniorder-app:
     build: .
     ports:
       - "8080:8080"
@@ -12844,7 +12844,7 @@ services:
     depends_on:
       - kafka
     volumes:
-      - ./target/pharmacy-app.jar:/app/pharmacy-app.jar
+      - ./target/omniorder-app.jar:/app/omniorder-app.jar
 ```
 
 **Chạy:**

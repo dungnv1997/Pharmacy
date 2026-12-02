@@ -1,10 +1,10 @@
-package com.my_pharmacy.pharmacy_app;
+package com.omniorder.omniorder_app;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class PharmacyAppApplicationTests {
+class OmniOrderAppApplicationTests {
 
 	@Test
 	void contextLoads() {
